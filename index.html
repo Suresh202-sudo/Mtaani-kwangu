@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b35">
+<link rel="manifest" href="manifest.json">
+<title>Mtaani Kwangu</title>
+<style>
+:root{--g:#123b35;--mint:#e9f3ef;--ink:#172522;--muted:#65736e;--line:#dce5e0;--wa:#25D366;--gold:#e99b48;--red:#ff3b30}
+*{box-sizing:border-box}body{margin:0;background:#0b2420;color:var(--ink);font:15px system-ui,sans-serif}
+.app{max-width:430px;margin:auto;background:linear-gradient(#f7faf7,#eef5f0);min-height:100vh;padding-bottom:82px}
+header{background:linear-gradient(135deg,#0d332d,#17604f 60%,#1d7a5f);color:#fff;padding:18px 16px 20px;border-radius:0 0 26px 26px;position:relative}
+.brand{font-weight:900;font-size:21px;cursor:pointer}header h1{font-size:22px;margin:12px 0 3px}header p{color:#d9eee6;font-size:12px;margin:0}
+.bell{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.16);border:0;width:46px;height:46px;border-radius:50%;font-size:23px;color:#fff}
+.bell .badge{top:-4px;right:-4px}
+main{padding:13px}.title{font-size:18px;margin:14px 2px 8px}
+.panel,.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px}
+.toprated{border:2px solid var(--gold)!important;background:#fffdf2}
+.reportcard{border:2px solid #ffb3ae!important;background:#fff7f6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border:0;border-radius:18px;padding:14px;text-align:left;min-height:104px;box-shadow:0 5px 14px rgba(0,0,0,.07)}
+.tile .icon{font-size:30px;display:block;margin-bottom:7px}.tile b{font-size:15px;display:block}.tile small{color:#52615b;font-size:11px}
+.count{display:inline-block;background:rgba(255,255,255,.78);border-radius:20px;padding:3px 8px;font-size:11px;font-weight:800;margin-top:7px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd8d1;border-radius:11px;font:inherit;background:#fff}
+label{font-size:12px;font-weight:700;display:block;margin:8px 0 4px}
+.primary{background:linear-gradient(135deg,#123b35,#1d7a5f);color:#fff;border:0;border-radius:12px;padding:13px;font-weight:800;width:100%;margin-top:12px}
+.danger{background:#c81e1e;color:#fff;border:0;border-radius:12px;padding:13px;font-weight:800;width:100%;margin-top:12px}
+.secondary{background:var(--mint);color:var(--g);border:0;border-radius:10px;padding:8px 11px;font-weight:700}
+.tag{background:var(--mint);color:var(--g);border-radius:20px;padding:3px 8px;font-size:11px;font-weight:750;display:inline-block}
+.tag-pink{background:#ffd6ec;color:#8a145a}.tag-gold{background:#ffe9a8;color:#7a4b00}.tag-red{background:#ffd9d6;color:#a1120a}
+.meta,.notice{color:var(--muted);font-size:11px;line-height:1.45}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.hidden{display:none!important}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px;z-index:5}
+.tabs button{background:none;border:0;color:var(--muted);font-size:11px;position:relative}.tabs .badge{top:-6px;right:2px}
+.role{width:100%;background:#fff;border:2px solid var(--line);border-radius:18px;padding:20px 16px;text-align:left;margin:8px 0;position:relative;font-size:16px}
+.role .badge{top:12px;right:12px}.flex{display:flex;gap:7px;margin-top:8px}
+.wa{background:var(--wa);color:#fff;border:0;border-radius:10px;padding:10px;font-weight:750;flex:1;width:100%}
+.call{background:var(--g);color:#fff;border:0;border-radius:10px;padding:10px;font-weight:750;flex:1;width:100%}
+.accept{background:#159947;color:#fff;border:0;border-radius:10px;padding:10px;font-weight:750;flex:1}
+.ignore{background:#ffe9e8;color:#c81e1e;border:0;border-radius:10px;padding:10px;font-weight:750;flex:1}
+.banbtn{background:#111;color:#fff;border:0;border-radius:10px;padding:10px;font-weight:800;flex:1}
+.reportbtn{background:#fff;color:#c81e1e;border:1px solid #ffb3ae;border-radius:10px;padding:10px;font-weight:750;flex:1;width:100%}
+.chatbtn{background:#17604f;color:#fff;border:0;border-radius:10px;padding:11px;font-weight:800;flex:1;width:100%}
+.star{flex:1;background:#fff8e6;border:1px solid #f3d9a4;border-radius:10px;padding:9px;font-size:13px}
+.smsbar{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 13px;margin-top:10px}
+.smsicon{position:relative;font-size:29px}
+.badge{position:absolute;background:var(--red);color:#fff;font-size:11px;font-weight:850;min-width:20px;height:20px;padding:0 5px;border-radius:20px;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.auth{min-height:calc(100vh - 125px);display:flex;flex-direction:column;justify-content:center}
+.logo{font-size:54px;text-align:center}.atitle{text-align:center;font-size:25px;margin:4px}.asub{text-align:center;color:var(--muted);font-size:13px}
+.acard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;margin-top:14px}
+.img{width:100%;height:170px;object-fit:cover;border-radius:13px;background:#eee}
+.gallery{display:flex;gap:7px;overflow-x:auto;margin-bottom:8px}
+.gallery img{width:88%;height:190px;object-fit:cover;border-radius:13px;flex:none;background:#eee}
+.gallery.single img{width:100%}
+.previewGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:8px}
+.previewGrid img{width:100%;height:82px;object-fit:cover;border-radius:11px}
+.price{font-weight:900;color:var(--g);font-size:16px}
+.hero{background:linear-gradient(135deg,#fff3d6,#ffe3ec);border-radius:18px;padding:13px;margin:10px 0;border:1px solid #f3d9a4}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:4px 0 8px}
+.chip{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 12px;font-weight:750;font-size:12px}
+.chip.active{background:var(--g);color:#fff}
+#toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-90px);width:calc(100% - 28px);max-width:402px;background:#123b35;color:#fff;padding:14px 16px;border-radius:16px;font-weight:800;font-size:14px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.35);z-index:999;opacity:0;transition:all .35s ease;pointer-events:none}
+#toast.show{transform:translate(-50%,0);opacity:1}#toast.error{background:#c81e1e}#toast.gold{background:#e99b48}
+#confirmWrap{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:998;display:flex;align-items:center;justify-content:center;padding:20px}
+#confirmBox{background:#fff;border-radius:20px;padding:20px;width:100%;max-width:360px;text-align:center}
+#confirmBox p{font-weight:750;margin:6px 0 16px}
+#chatMsgs{display:flex;flex-direction:column;gap:8px;padding:6px 0;min-height:300px}
+.bubble{max-width:78%;padding:10px 13px;border-radius:18px;font-size:14px;line-height:1.4}
+.bubble.me{align-self:flex-end;background:#123b35;color:#fff;border-bottom-right-radius:5px}
+.bubble.them{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
+.bubble small{display:block;font-size:10px;opacity:.7;margin-top:3px}
+.chatbar{display:flex;gap:7px;margin-top:10px}.chatbar input{flex:1;border-radius:24px}
+.send{background:#123b35;color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:19px;flex:none}
+.statgrid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:7px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:11px 4px;text-align:center}
+.stat b{font-size:21px;display:block;color:var(--g)}
+.ratebox{background:#fff8e6;border:1px solid #f3d9a4;border-radius:14px;padding:11px;margin-top:10px}
+.poorbox{background:#fff1f0;border:1px solid #ffb3ae;border-radius:14px;padding:11px;margin-top:10px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:9px}
+details summary{font-weight:800;cursor:pointer}
+details p{color:var(--muted);font-size:13px;line-height:1.5}
+</style></head><body>
+<div id="toast"></div>
+<div id="confirmWrap" class="hidden"><div id="confirmBox"><div style="font-size:38px">🌿</div><p id="confirmText"></p><div class="flex"><button class="ignore" id="confirmNo">No</button><button class="accept" id="confirmYes">Yes</button></div></div></div>
+<div class="app">
+<header><div class="brand" onclick="brandTap()">🌿 Mtaani Kwangu</div>
+<button class="bell" onclick="bellTap()">🔔<span class="badge" id="bellBadge" style="display:none">0</span></button>
+<h1 id="hello">Karibu Mtaani Kwangu 👋</h1><p>Huduma za mtaani, karibu nawe.</p><p id="debug" style="color:#ffe9a8;font-size:11px;margin-top:5px">Connecting to Firebase...</p></header>
+<main>
+
+<section id="blocked" class="hidden"><div class="auth">
+<div class="logo">🔒</div><h2 class="atitle">Account Blocked</h2>
+<p class="asub">This number has been blocked by Admin.<br>Namba hii imefungwa na Admin.</p>
+<div class="acard"><p class="meta" id="blockedInfo" style="text-align:center"></p>
+<button class="primary" onclick="changeProfile();show('choose')">Use a different number</button></div>
+</div></section>
+
+<section id="choose"><div class="auth">
+<div class="logo">🌿</div><h2 class="atitle">Mtaani Kwangu</h2>
+<p class="asub" id="welcome">Fundi, dalali, saluni na wafanyakazi karibu nawe.</p>
+<button class="role" onclick="chooseRole('customer')">🔎<br><b>I need a service</b><br><small class="meta">Ninahitaji huduma</small><span class="badge" id="roleCustBadge" style="display:none">0</span></button>
+<button class="role" onclick="chooseRole('provider')">🧰<br><b>I provide a service</b><br><small class="meta">Natoa huduma</small><span class="badge" id="roleProvBadge" style="display:none">0</span></button>
+<p class="notice" id="profileLine" style="text-align:center"></p>
+</div></section>
+
+<section id="profile" class="hidden"><div class="auth">
+<button class="secondary" onclick="show('choose')" style="align-self:flex-start">← Back</button>
+<div class="logo" id="profileIcon">🔎</div>
+<h2 class="atitle" id="profileTitle">Your details</h2>
+<p class="asub">Jaza mara moja tu. Hakuna password.</p>
+<div class="acard">
+<label>Your name</label><input id="pfName" placeholder="👤 Jina lako">
+<label>WhatsApp number</label><input id="pfPhone" placeholder="📱 0755..." type="tel">
+<label>Your area / Eneo lako</label><select id="pfArea"></select>
+<button class="primary" onclick="saveProfile()">Continue →</button>
+</div></div></section>
+
+<section id="customer" class="hidden"><div class="row"><h2 class="title">What do you need today?</h2><button class="secondary" onclick="show('choose')">Switch</button></div>
+<div class="hero"><b>✨ Services near you</b><br><span class="meta">Top rated providers appear first ⭐</span></div>
+<label>📍 Your area / Eneo lako</label><select id="filterArea" onchange="updateCounts()"></select>
+<div class="grid" id="cats" style="margin-top:11px"></div>
+<button class="primary" onclick="show('request')">📩 Post Request</button><div id="myReq"></div></section>
+
+<section id="categoryView" class="hidden"><button class="secondary" onclick="show('customer')">← Back</button>
+<h2 class="title" id="catTitle"></h2><p class="notice" id="catCount"></p><div class="chips" id="subChips"></div><div id="catResults"></div></section>
+
+<section id="provider" class="hidden"><div class="row"><h2 class="title">Provider</h2><button class="secondary" onclick="show('choose')">Switch</button></div>
+<div class="smsbar" onclick="show('inbox')"><div><b>💬 Messages</b><br><span class="meta" id="smsSub">No new messages</span></div><div class="smsicon">💬<span class="badge" id="smsBadge" style="top:-7px;right:-9px">0</span></div></div>
+<div class="panel"><b>Your profile</b><p class="notice">Register to receive requests online. Good ratings rank you higher ⭐</p><button class="primary" onclick="show('register')">Create provider profile</button></div>
+<div id="myProviders"></div></section>
+
+<section id="inbox" class="hidden"><button class="secondary" onclick="show('provider')">← Back</button>
+<h2 class="title">💬 Messages <span id="inboxCount"></span></h2><div id="inboxList"></div></section>
+
+<section id="chat" class="hidden"><button class="secondary" onclick="show(chatBack)">← Back</button>
+<h2 class="title" id="chatTitle">💬 Chat</h2><p class="notice" id="chatSide"></p>
+<div class="flex" id="chatActions"></div><div id="chatMsgs"></div>
+<div class="chatbar"><input id="chatInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendChat()"><button class="send" onclick="sendChat()">➤</button></div></section>
+
+<section id="report" class="hidden">
+<button class="secondary" onclick="show(reportBack)">← Back</button>
+<h2 class="title">🚩 Report</h2>
+<div class="panel">
+<p class="meta">You are reporting:</p>
+<h3 id="reportWho" style="margin:4px 0"></h3>
+<p class="meta" id="reportPhone"></p>
+<label>Reason</label>
+<select id="reportReason">
+<option>Scam / Fraud</option><option>Harassment / Abuse</option><option>Fake profile</option>
+<option>Poor service</option><option>Did not show up</option><option>Fake request</option><option>Other</option>
+</select>
+<label>What happened?</label>
+<textarea id="reportDesc" placeholder="Eleza kilichotokea..."></textarea>
+<button class="danger" onclick="sendReport()">🚩 Send Report to Admin</button>
+<p class="notice" style="text-align:center">Admin will review and decide. 3 reports can lead to a ban.</p>
+</div></section>
+
+<section id="help" class="hidden">
+<h2 class="title">❓ Help & Support</h2>
+<p class="notice">Maswali ya kawaida. Kama hujapata jibu, uliza Admin chini.</p>
+<details><summary>🔎 How do I find a fundi?</summary><p>Chagua <b>I need a service</b>, chagua eneo lako na huduma unayotaka. Walio na stars nyingi wanaonekana juu.</p></details>
+<details><summary>🏠 How do I see houses / used items?</summary><p>Chagua <b>Dalali wa Nyumba</b> au <b>Vitu Used</b>. Picha, bei na eneo vinaonekana kwenye card.</p></details>
+<details><summary>📩 How do I post a request?</summary><p>Bonyeza <b>Post Request</b>, jaza huduma, eneo na maelezo, halafu <b>Send Online</b>.</p></details>
+<details><summary>🧰 How do I get customers?</summary><p>Chagua <b>I provide a service</b>, tengeneza profile. Request zitakuja kwenye <b>Messages</b>.</p></details>
+<details><summary>⭐ How does ranking work?</summary><p>Customer anatoa stars 1 mpaka 5. Mwenye stars nyingi anakuwa juu, 🏆 TOP RATED.</p></details>
+<details><summary>😞 I got poor service, what do I do?</summary><p>Kwenye request yako bonyeza <b>Unsatisfied / Poor Service</b>, eleza tatizo, tuma kwa Admin.</p></details>
+<details><summary>🚩 Someone is a scammer / muhuni</summary><p>Bonyeza <b>Report</b> kwenye profile yake au kwenye chat. Mtu akiwa reported mara 3, anaweza kufungiwa kabisa.</p></details>
+<details><summary>🔔 Why am I not getting notifications?</summary><p>Notification zinafanya kazi app ikiwa wazi. Angalia 🔔 juu, hakikisha una internet.</p></details>
+<div class="panel">
+<b>💬 Ask Admin</b>
+<p class="meta">Andika swali lako, Admin atakujibu kwa WhatsApp.</p>
+<label>Your name</label><input id="helpName" placeholder="👤 Jina lako">
+<label>WhatsApp number</label><input id="helpPhone" placeholder="📱 0755..." type="tel">
+<label>Your question</label><textarea id="helpDesc" placeholder="Swali lako..."></textarea>
+<button class="primary" onclick="sendHelp()">💬 Send to Admin</button>
+</div>
+</section>
+
+<section id="admin" class="hidden"><button class="secondary" onclick="show('choose')">← Back</button>
+<h2 class="title">👑 Admin - Monitoring</h2>
+<div class="statgrid">
+<div class="stat"><b id="stU">0</b><span class="meta">Users</span></div>
+<div class="stat"><b id="stP">0</b><span class="meta">Providers</span></div>
+<div class="stat"><b id="stR">0</b><span class="meta">Requests</span></div>
+<div class="stat"><b id="stRep" style="color:#c81e1e">0</b><span class="meta">Reports</span></div>
+</div>
+<h3 class="title">❓ Help Questions</h3><div id="adminHelp"></div>
+<h3 class="title">🚩 Reports & Poor Service</h3><div id="adminReports"></div>
+<h3 class="title">🔒 Blocked Numbers</h3><div id="adminBlocked"></div>
+<div class="panel"><b>📊 By service</b><div id="adminCats"></div></div>
+<h3 class="title">👥 Registered Users</h3><div id="adminUsers"></div>
+<h3 class="title">🏆 Providers by Rating</h3><div id="adminProviders"></div>
+<h3 class="title">📩 All Requests</h3><div id="adminRequests"></div>
+<div class="panel" style="border:2px solid #ffb3ae">
+<b>⚠️ Danger Zone</b>
+<p class="meta">Futa data zote za majaribio. Hii haiwezi kurudishwa.</p>
+<button class="danger" onclick="clearAllData()">🗑️ Clear All Data - Start Fresh</button>
+</div></section>
+
+<section id="request" class="hidden"><h2 class="title">Post Request</h2><div class="panel">
+<label>Name</label><input id="reqName"><label>WhatsApp</label><input id="reqPhone">
+<label>Service</label><select id="reqType" onchange="updateSub('req')"></select>
+<div id="reqSubBox" class="hidden"><label>Type</label><select id="reqSub"></select></div>
+<label>Area / Eneo</label><select id="reqArea"></select><label>Description</label><textarea id="reqDesc"></textarea>
+<button class="primary" onclick="sendRequest()">📩 Send Online</button></div>
+<button class="secondary" onclick="show('customer')">← Back</button></section>
+
+<section id="register" class="hidden"><h2 class="title">Provider Profile</h2><div class="panel">
+<label>Service</label><select id="proType" onchange="updateSub('pro')"></select>
+<div id="proSubBox" class="hidden"><label>Type</label><select id="proSub"></select></div>
+<label id="proNameLabel">Name</label><input id="proName">
+<label>Area / Eneo</label><select id="proArea"></select>
+<div id="proPriceBox" class="hidden">
+<label id="proPriceLabel">Price</label><input id="proPrice" type="number" placeholder="Mfano 150000">
+</div>
+<label>WhatsApp</label><input id="proPhone">
+<div id="proDescBox" class="hidden">
+<label id="proDescLabel">Details</label><textarea id="proDesc"></textarea>
+</div>
+<label id="proPhotoLabel">📸 Photos (max 3)</label>
+<input id="proPhoto" type="file" accept="image/*" multiple>
+<p class="meta" id="proPhotoHint"></p>
+<div class="previewGrid" id="previewGrid"></div>
+<button class="primary" onclick="saveProvider()">Save Profile Online</button></div>
+<button class="secondary" onclick="show('provider')">← Back</button></section>
+
+<section id="saved" class="hidden"><h2 class="title">Saved</h2><div id="savedList"></div></section>
+<p class="notice" style="text-align:center;margin:18px">Mtaani Kwangu • v4.9 ONLINE</p>
+</main>
+<nav class="tabs">
+<button onclick="show('choose')">👥<br>Home</button>
+<button onclick="chooseRole('customer')">🔎<br>Find<span class="badge" id="tabCustBadge" style="display:none">0</span></button>
+<button onclick="chooseRole('provider')">🧰<br>Provider<span class="badge" id="tabProvBadge" style="display:none">0</span></button>
+<button onclick="show('help')">❓<br>Help</button></nav>
+</div>
+
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getFirestore, collection, addDoc, onSnapshot, doc, setDoc, updateDoc, deleteDoc, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyCPPbuCL-YS30QiIfBXbjm7hnuYmDotw7Q",authDomain:"mtaani-kwangu.firebaseapp.com",projectId:"mtaani-kwangu",storageBucket:"mtaani-kwangu.firebasestorage.app",messagingSenderId:"793390870235",appId:"1:793390870235:web:ec5089d8e70bcfebbe66fe"};
+const db=getFirestore(initializeApp(firebaseConfig));
+const ADMIN_CODE='1234';
+/* MAENEO: Dar ni mwanzo, mikoa yote ipo */
+const AREA_GROUPS={
+ 'Dar es Salaam':['Mbagala','Temeke','Ilala','Kinondoni','Ubungo','Kariakoo','Sinza','Mwenge','Gongo la Mboto','Kigamboni','Mbezi','Tegeta'],
+ 'Mwanza':['Mwanza - Nyamagana','Mwanza - Ilemela','Mwanza Mjini'],
+ 'Arusha':['Arusha Mjini','Arusha - Sakina','Arusha - Njiro'],
+ 'Dodoma':['Dodoma Mjini','Dodoma - Area C','Dodoma - Nkuhungu'],
+ 'Mbeya':['Mbeya Mjini'],
+ 'Morogoro':['Morogoro Mjini'],
+ 'Tanga':['Tanga Mjini'],
+ 'Zanzibar':['Zanzibar - Stone Town','Zanzibar - Mwanakwerekwe'],
+ 'Mikoa Mingine':['Kahama','Shinyanga','Tabora','Kigoma','Moshi','Iringa','Songea','Bukoba','Musoma','Singida','Lindi','Mtwara','Sumbawanga','Babati','Mpanda','Geita','Njombe','Tunduma']
+};
+const AREAS=Object.values(AREA_GROUPS).flat();
+const CATS=[
+ ['Fundi Bomba','🚰','Mabomba na uvujaji','#dff3ff'],
+ ['Fundi Umeme','💡','Wiring na taa','#fff3c4'],
+ ['Usafirishaji','🚚','Kuhama na mizigo','#ffe4d1'],
+ ['Dalali wa Nyumba','🏠','Nyumba na vyumba','#ffe0e8'],
+ ['Vitu Used','🛋️','Simu, TV, sofa, friji','#e6ddff'],
+ ['Fundi Furniture','🪑','Sofa, vitanda, makabati','#f1e2cf'],
+ ['Usafi','🧹','Nyumba na ofisi','#dff7e8'],
+ ['Saluni na Urembo','💇','Nywele, kucha na makeup','#ffd6ec'],
+ ['Wafanyakazi','👥','Dada wa kazi, mlinzi, dereva','#d9f2ef']
+];
+const SUBS={
+ 'Saluni na Urembo':['Kusuka','Kuchanua','Kucha','Makeup','Barber'],
+ 'Wafanyakazi':['Dada wa kazi','Mlinzi','Dereva','Muuza duka','Mpishi'],
+ 'Dalali wa Nyumba':['Chumba kimoja','Vyumba viwili','Nyumba nzima','Apartment','Ofisi / Duka'],
+ 'Vitu Used':['Simu','TV','Friji','Sofa / Furniture','Kitanda','Nguo','Gari / Pikipiki','Vingine'],
+ 'Fundi Furniture':['Sofa','Vitanda','Makabati','Milango','Kukarabati furniture']
+};
+const PRICE_LABELS={
+ 'Dalali wa Nyumba':'🏠 Kodi kwa mwezi (Tsh)',
+ 'Vitu Used':'💰 Bei ya kuuza (Tsh)',
+ 'Usafirishaji':'🚚 Bei ya safari kuanzia (Tsh)'
+};
+const PHOTO_REQUIRED=['Dalali wa Nyumba','Vitu Used'];
+const DESC_REQUIRED=['Dalali wa Nyumba','Vitu Used'];
+let providers=[],requests=[],messages=[],users=[],reports=[],blocked=[],helpMsgs=[],user=null,tempPhotos=[],toastTimer,currentCat='',currentSub='Wote',brandCount=0,chatReq=null,chatSide='customer',reportTarget=null;
+window.role='customer';window.chatBack='customer';window.reportBack='customer';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean=p=>{let d=String(p||'').replace(/\D/g,'');return d.startsWith('0')?'255'+d.slice(1):d};
+const msgCount=id=>messages.filter(m=>m.requestId===id).length;
+const reportCount=phone=>reports.filter(r=>clean(r.reportedPhone)===clean(phone)).length;
+const isBlocked=phone=>blocked.some(b=>clean(b.phone)===clean(phone));
+function priceText(p){
+ if(!p.price||!PRICE_LABELS[p.type])return '';
+ let n='Tsh '+Number(p.price).toLocaleString()+'/=';
+ if(p.type==='Dalali wa Nyumba')return '🏠 '+n+' kwa mwezi';
+ if(p.type==='Vitu Used')return '💰 '+n;
+ return '🚚 Kuanzia '+n;
+}
+function checkBlocked(phone){
+ if(!isBlocked(phone))return false;
+ let b=blocked.find(x=>clean(x.phone)===clean(phone));
+ $('blockedInfo').textContent='🔒 '+phone+(b&&b.reason?' • '+b.reason:'');
+ show('blocked');toast('🔒 This number has been blocked by Admin','error');
+ return true}
+function rankSort(list,area){
+ return [...list].sort((a,b)=>{
+  let ra=parseFloat(a.avg)||0,rb=parseFloat(b.avg)||0;
+  if(rb!==ra)return rb-ra;
+  if((b.jobs||0)!==(a.jobs||0))return (b.jobs||0)-(a.jobs||0);
+  if(area)return (b.area===area?1:0)-(a.area===area?1:0);
+  return 0})}
+function seenMap(){try{return JSON.parse(localStorage.getItem('mk_seen')||'{}')}catch(e){return{}}}
+function markSeen(reqId,side){let s=seenMap();s[side+':'+reqId]=Date.now();localStorage.setItem('mk_seen',JSON.stringify(s));updateNotif()}
+function unreadFor(reqId,side){let since=seenMap()[side+':'+reqId]||0;let other=side==='customer'?'provider':'customer';
+ return messages.filter(m=>m.requestId===reqId&&m.senderRole===other&&m.createdAt>since).length}
+function myCustomerReqs(){return user&&user.phone?requests.filter(r=>r.phone===user.phone&&r.status!=='ignored'):[]}
+function inboxReqs(){return requests.filter(r=>r.status!=='ignored'&&providers.some(p=>p.type===r.type&&(!r.sub||!p.sub||p.sub===r.sub)))}
+function unreadCustomer(){return myCustomerReqs().reduce((a,r)=>a+unreadFor(r.id,'customer'),0)}
+function unreadProvider(){return inboxReqs().reduce((a,r)=>a+unreadFor(r.id,'provider'),0)+inboxReqs().filter(r=>r.status==='pending').length}
+function setBadge(id,n){let el=$(id);if(!el)return;el.textContent=n>99?'99+':n;el.style.display=n?'flex':'none'}
+window.updateNotif=function(){
+ let c=unreadCustomer(),p=unreadProvider(),mine=window.role==='provider'?p:c;
+ setBadge('bellBadge',mine);setBadge('roleCustBadge',c);setBadge('roleProvBadge',p);
+ setBadge('tabCustBadge',window.role==='customer'?c:0);
+ setBadge('tabProvBadge',window.role==='provider'?p:0);
+ setBadge('smsBadge',p);
+ $('smsSub').textContent=p?(p===1?'1 new message':p+' new messages'):'No new messages'};
+window.bellTap=function(){
+ if(window.role==='provider'){if(!unreadProvider())return toast('🔔 No new messages');show('inbox')}
+ else{if(!unreadCustomer())return toast('🔔 No new messages');show('customer')}};
+window.toast=(msg,type='')=>{let t=$('toast');t.textContent=msg;t.className='show '+type;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.className=type,3000)};
+function ask(text){return new Promise(res=>{$('confirmText').textContent=text;$('confirmWrap').classList.remove('hidden');$('confirmYes').onclick=()=>{$('confirmWrap').classList.add('hidden');res(true)};$('confirmNo').onclick=()=>{$('confirmWrap').classList.add('hidden');res(false)}})}
+window.brandTap=()=>{brandCount++;if(brandCount<5)return;brandCount=0;
+ $('confirmText').innerHTML='👑 Admin code:<br><input id="adminCode" type="password" inputmode="numeric" style="margin-top:10px;text-align:center">';
+ $('confirmWrap').classList.remove('hidden');
+ $('confirmYes').onclick=()=>{let v=$('adminCode').value;$('confirmWrap').classList.add('hidden');if(v===ADMIN_CODE){show('admin');toast('👑 Welcome Admin')}else toast('❌ Wrong code','error')};
+ $('confirmNo').onclick=()=>$('confirmWrap').classList.add('hidden')};
+/* Maeneo kwa makundi ya mkoa */
+function fillAreas(id,all){
+ $(id).innerHTML=(all?'<option value="">All areas / Maeneo yote</option>':'')
+ +Object.entries(AREA_GROUPS).map(([region,areas])=>
+  `<optgroup label="${region}">${areas.map(a=>`<option>${a}</option>`).join('')}</optgroup>`).join('');
+}
+fillAreas('pfArea');fillAreas('reqArea');fillAreas('proArea');fillAreas('filterArea',true);
+$('reqType').innerHTML=CATS.map(c=>`<option>${c[0]}</option>`).join('');$('proType').innerHTML=CATS.map(c=>`<option>${c[0]}</option>`).join('');
+$('cats').innerHTML=CATS.map(c=>`<button class="tile" style="background:${c[3]}" onclick="openCat('${c[0]}')"><span class="icon">${c[1]}</span><b>${c[0]}</b><small>${c[2]}</small><br><span class="count" id="c-${c[0]}">0 available</span></button>`).join('');
+window.updateSub=function(p){
+ let t=$(p+'Type').value,s=SUBS[t];
+ $(p+'SubBox').classList.toggle('hidden',!s);
+ if(s)$(p+'Sub').innerHTML=s.map(x=>`<option>${x}</option>`).join('');
+ if(p==='pro'){
+  $('proPriceBox').classList.toggle('hidden',!PRICE_LABELS[t]);
+  if(PRICE_LABELS[t])$('proPriceLabel').textContent=PRICE_LABELS[t];
+  $('proDescBox').classList.toggle('hidden',!DESC_REQUIRED.includes(t));
+  $('proDescLabel').textContent=t==='Vitu Used'?'Condition & details':'House details';
+  let needPhoto=PHOTO_REQUIRED.includes(t);
+  $('proPhotoLabel').textContent=needPhoto?'📸 Photos (REQUIRED, max 3)':'📸 Photos (optional, max 3)';
+  $('proPhotoHint').textContent=t==='Dalali wa Nyumba'?'🏠 Weka picha za nyumba/chumba unachodalalia. Bila picha haihifadhi.'
+   :t==='Vitu Used'?'🛋️ Weka picha za kitu unachouza. Bila picha haihifadhi.'
+   :'Picha inakusaidia kupata wateja zaidi.';
+  $('proNameLabel').textContent=t==='Vitu Used'?'Item name / Jina la kitu':t==='Dalali wa Nyumba'?'House title / Jina la nyumba':'Name';
+ }
+};
+updateSub('req');updateSub('pro');
+window.show=p=>{['choose','profile','customer','provider','request','register','saved','categoryView','inbox','chat','admin','report','blocked','help'].forEach(x=>$(x).classList.toggle('hidden',x!==p));
+ if(p==='customer'){window.role='customer';updateCounts();renderMyReq()}
+ if(p==='provider'){window.role='provider';renderMine()}
+ if(p==='help'&&user){$('helpName').value=user.name;$('helpPhone').value=user.phone}
+ if(p==='inbox')renderInbox();if(p==='saved')renderSaved();if(p==='admin')renderAdmin();
+ updateNotif();scrollTo(0,0)};
+
+function loadProfile(){try{let u=JSON.parse(localStorage.getItem('mk_profile')||'null');if(u&&u.phone){user=u;window.user=u;applyProfile()}}catch(e){}}
+function applyProfile(){
+ if(!user)return;
+ $('hello').textContent='Karibu, '+user.name+' 👋';
+ $('welcome').textContent='Welcome back, '+user.name+'. Continue as?';
+ $('profileLine').innerHTML='👤 '+esc(user.name)+' • '+esc(user.phone)+' &nbsp;<a href="#" onclick="changeProfile();return false">Change</a>';
+ $('reqName').value=user.name;$('reqPhone').value=user.phone;
+ $('proPhone').value=user.phone;
+ if(user.area&&AREAS.includes(user.area)){$('reqArea').value=user.area;$('proArea').value=user.area;$('filterArea').value=user.area;$('pfArea').value=user.area}
+ $('pfName').value=user.name;$('pfPhone').value=user.phone}
+window.chooseRole=function(r){
+ window.role=r;
+ if(user&&user.phone){if(checkBlocked(user.phone))return;show(r);return}
+ $('profileIcon').textContent=r==='provider'?'🧰':'🔎';
+ $('profileTitle').textContent=r==='provider'?'Provider details':'Your details';
+ show('profile')};
+window.saveProfile=async()=>{
+ let name=$('pfName').value.trim(),phone=$('pfPhone').value.trim(),area=$('pfArea').value;
+ if(!name)return toast('⚠️ Enter your name','error');
+ if(phone.replace(/\D/g,'').length<9)return toast('⚠️ Enter a valid WhatsApp number','error');
+ if(checkBlocked(phone))return;
+ user={name,phone,area,createdAt:Date.now()};window.user=user;
+ localStorage.setItem('mk_profile',JSON.stringify(user));applyProfile();
+ try{await setDoc(doc(db,'users',clean(phone)),user,{merge:true})}catch(e){}
+ toast('✅ Welcome '+name);show(window.role)};
+window.changeProfile=function(){
+ user=null;window.user=null;localStorage.removeItem('mk_profile');
+ $('hello').textContent='Karibu Mtaani Kwangu 👋';
+ $('welcome').textContent='Fundi, dalali, saluni na wafanyakazi karibu nawe.';
+ $('profileLine').textContent='';$('pfName').value='';$('pfPhone').value='';
+ toast('👤 Profile cleared');updateNotif()};
+
+window.sendHelp=async()=>{
+ let name=$('helpName').value.trim(),phone=$('helpPhone').value.trim(),desc=$('helpDesc').value.trim();
+ if(!name||!phone||!desc)return toast('⚠️ Enter name, phone and your question','error');
+ try{await addDoc(collection(db,'help'),{name,phone,desc,role:window.role,status:'pending',createdAt:Date.now()});
+  $('helpDesc').value='';toast('✅ Question sent to Admin')}
+ catch(e){toast('❌ Failed to send','error')}};
+window.resolveHelp=async id=>{await updateDoc(doc(db,'help',id),{status:'resolved'});toast('✅ Help resolved')};
+
+window.clearAllData=async()=>{
+ if(!await ask('⚠️ DELETE ALL DATA? Users, providers, requests, chats, reports, help and blocked. This cannot be undone.'))return;
+ if(!await ask('Are you 100% sure? Tunaanza upya kabisa?'))return;
+ toast('🗑️ Deleting all data...');
+ try{
+  for(let col of ['users','providers','requests','messages','reports','help','blocked']){
+   let snap=await getDocs(collection(db,col));
+   for(let d of snap.docs)await deleteDoc(doc(db,col,d.id));
+  }
+  localStorage.removeItem('mk_profile');localStorage.removeItem('mk_seen');
+  user=null;window.user=null;
+  toast('✅ All data deleted. Fresh start!');show('choose');
+ }catch(e){toast('❌ Delete failed: '+e.message,'error')}};
+
+window.openReport=function(name,phone,back,requestId){
+ reportTarget={name,phone,requestId:requestId||''};window.reportBack=back;
+ $('reportWho').textContent=name;$('reportPhone').textContent='📞 '+phone+' • 🚩 Reported '+reportCount(phone)+' time(s)';
+ $('reportDesc').value='';show('report')};
+window.sendReport=async()=>{
+ if(!reportTarget)return;
+ let desc=$('reportDesc').value.trim();
+ if(!desc)return toast('⚠️ Explain what happened','error');
+ let rep={
+  reportedName:reportTarget.name,reportedPhone:reportTarget.phone,requestId:reportTarget.requestId,
+  reporterName:user?user.name:'Guest',reporterPhone:user?user.phone:'',
+  reporterRole:window.role,reason:$('reportReason').value,desc,
+  status:'pending',createdAt:Date.now()};
+ try{await addDoc(collection(db,'reports'),rep);toast('🚩 Report sent to Admin');show(window.reportBack)}
+ catch(e){toast('❌ Failed to send report','error')}};
+window.resolveReport=async id=>{await updateDoc(doc(db,'reports',id),{status:'resolved'});toast('✅ Report resolved')};
+window.banNumber=async(name,phone,reportId)=>{
+ if(!await ask('🔒 BAN '+name+' ('+phone+') completely? They will not be able to register again with this number.'))return;
+ await setDoc(doc(db,'blocked',clean(phone)),{name,phone,reason:'Banned by Admin after reports',createdAt:Date.now()});
+ let p=providers.find(x=>clean(x.phone)===clean(phone));
+ if(p)await deleteDoc(doc(db,'providers',p.id));
+ if(reportId)await updateDoc(doc(db,'reports',reportId),{status:'resolved'});
+ toast('🔒 '+name+' banned completely','error')};
+window.unbanNumber=async(phone)=>{
+ if(!await ask('Unban '+phone+'?'))return;
+ await deleteDoc(doc(db,'blocked',clean(phone)));toast('✅ Number unbanned')};
+
+function debug(){$('debug').textContent='🟢 ONLINE • Providers: '+providers.length+' • Requests: '+requests.filter(r=>r.status!=='ignored').length}
+onSnapshot(query(collection(db,'users'),orderBy('createdAt','desc')),s=>{users=s.docs.map(d=>({id:d.id,...d.data()}));if(!$('admin').classList.contains('hidden'))renderAdmin()});
+onSnapshot(query(collection(db,'help'),orderBy('createdAt','desc')),s=>{helpMsgs=s.docs.map(d=>({id:d.id,...d.data()}));if(!$('admin').classList.contains('hidden'))renderAdmin()});
+onSnapshot(query(collection(db,'reports'),orderBy('createdAt','desc')),s=>{reports=s.docs.map(d=>({id:d.id,...d.data()}));if(!$('admin').classList.contains('hidden'))renderAdmin()});
+onSnapshot(query(collection(db,'blocked'),orderBy('createdAt','desc')),s=>{
+ blocked=s.docs.map(d=>({id:d.id,...d.data()}));
+ if(user&&user.phone&&isBlocked(user.phone))checkBlocked(user.phone);
+ if(!$('admin').classList.contains('hidden'))renderAdmin()});
+onSnapshot(query(collection(db,'providers'),orderBy('createdAt','desc')),s=>{providers=s.docs.map(d=>({id:d.id,...d.data()}));debug();updateCounts();renderMine();updateNotif();if(currentCat)openCat(currentCat,currentSub,true);if(!$('admin').classList.contains('hidden'))renderAdmin()});
+onSnapshot(query(collection(db,'requests'),orderBy('createdAt','desc')),s=>{requests=s.docs.map(d=>({id:d.id,...d.data()}));debug();renderMyReq();updateNotif();if(!$('inbox').classList.contains('hidden'))renderInbox();if(!$('admin').classList.contains('hidden'))renderAdmin()});
+onSnapshot(query(collection(db,'messages'),orderBy('createdAt','asc')),s=>{
+ let before=messages.length;messages=s.docs.map(d=>({id:d.id,...d.data()}));
+ if(chatReq&&!$('chat').classList.contains('hidden')){renderChat();markSeen(chatReq.id,chatSide)}
+ else if(messages.length>before&&before>0){
+  let last=messages[messages.length-1];
+  let forMe=(window.role==='customer'&&last.senderRole==='provider')||(window.role==='provider'&&last.senderRole==='customer');
+  if(forMe)toast('💬 1 new message from '+last.senderName);
+ }
+ if(!$('customer').classList.contains('hidden'))renderMyReq();
+ if(!$('inbox').classList.contains('hidden'))renderInbox();
+ if(!$('admin').classList.contains('hidden'))renderAdmin();
+ updateNotif()});
+
+window.sendRequest=async()=>{let type=$('reqType').value;let r={name:$('reqName').value.trim(),phone:$('reqPhone').value.trim(),type,sub:SUBS[type]?$('reqSub').value:'',area:$('reqArea').value,desc:$('reqDesc').value.trim(),status:'pending',acceptedBy:'',acceptedPhone:'',createdAt:Date.now()};
+ if(!r.name||!r.phone||!r.desc)return toast('⚠️ Enter name, phone and description','error');
+ if(checkBlocked(r.phone))return;
+ try{await addDoc(collection(db,'requests'),r);$('reqDesc').value='';toast('✅ Request sent to '+r.type);show('customer')}catch(e){toast('❌ Failed to send','error')}};
+
+function shrinkImage(file){
+ return new Promise(res=>{
+  let img=new Image(),url=URL.createObjectURL(file);
+  img.onload=()=>{
+   let max=800,scale=Math.min(1,max/Math.max(img.width,img.height));
+   let c=document.createElement('canvas');
+   c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+   c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+   URL.revokeObjectURL(url);
+   res(c.toDataURL('image/jpeg',0.65));
+  };
+  img.onerror=()=>res('');
+  img.src=url;
+ });
+}
+$('proPhoto').addEventListener('change',async e=>{
+ let files=[...e.target.files].slice(0,3);
+ if(e.target.files.length>3)toast('📸 Max 3 photos');
+ tempPhotos=[];
+ for(let f of files){let d=await shrinkImage(f);if(d)tempPhotos.push(d)}
+ $('previewGrid').innerHTML=tempPhotos.map(src=>`<img src="${src}">`).join('');
+ if(tempPhotos.length)toast('📸 '+tempPhotos.length+' photo(s) attached');
+});
+window.saveProvider=async()=>{
+ let type=$('proType').value;
+ let p={type,sub:SUBS[type]?$('proSub').value:'',
+  name:$('proName').value.trim(),area:$('proArea').value,
+  price:PRICE_LABELS[type]?$('proPrice').value:'',
+  phone:$('proPhone').value.trim(),
+  desc:DESC_REQUIRED.includes(type)?$('proDesc').value.trim():'',
+  photos:tempPhotos,photo:tempPhotos[0]||'',
+  ratings:[],avg:'',jobs:0,createdAt:Date.now()};
+ if(!p.name||!p.phone)return toast('⚠️ Enter name and phone','error');
+ if(DESC_REQUIRED.includes(type)&&!p.desc)return toast('⚠️ Weka maelezo kwanza','error');
+ if(PHOTO_REQUIRED.includes(type)&&!tempPhotos.length)
+  return toast(type==='Dalali wa Nyumba'?'📸 Weka picha za nyumba kwanza':'📸 Weka picha za kitu unachouza kwanza','error');
+ if(PRICE_LABELS[type]&&!p.price)return toast('💰 Weka bei kwanza','error');
+ if(checkBlocked(p.phone))return;
+ try{await addDoc(collection(db,'providers'),p);
+  tempPhotos=[];$('previewGrid').innerHTML='';$('proPhoto').value='';$('proName').value='';$('proDesc').value='';$('proPrice').value='';
+  toast('✅ Profile saved online');show('provider')}
+ catch(e){toast('❌ Failed to save: '+e.message,'error')}};
+
+window.openChat=(id,back,side)=>{
+ chatReq=requests.find(r=>r.id===id);window.chatBack=back;chatSide=side||'customer';window.role=chatSide;if(!chatReq)return;
+ let otherPhone=chatSide==='customer'?chatReq.acceptedPhone:chatReq.phone;
+ let otherName=chatSide==='customer'?chatReq.acceptedBy:chatReq.name;
+ let otherLabel=chatSide==='customer'?'provider':'customer';
+ $('chatTitle').textContent='💬 '+(otherName||'Chat');
+ $('chatSide').textContent=chatSide==='customer'?'You are: Customer':'You are: Provider';
+ $('chatActions').innerHTML=(otherPhone?`<a style="flex:1" href="https://wa.me/${clean(otherPhone)}" target="_blank"><button class="wa">WhatsApp</button></a><a style="flex:1" href="tel:${otherPhone}"><button class="call">📞 Call</button></a>`:'')
+ +`<button class="reportbtn" style="flex:none;width:auto" onclick="openReport('${esc(otherName)}','${esc(otherPhone)}','chat','${chatReq.id}')">🚩 Report ${otherLabel}</button>`;
+ show('chat');renderChat();markSeen(id,chatSide)};
+function renderChat(){
+ if(!chatReq)return;let list=messages.filter(m=>m.requestId===chatReq.id);
+ $('chatMsgs').innerHTML=list.length?list.map(m=>{
+  let mine=m.senderRole?m.senderRole===chatSide:(user&&m.senderPhone===user.phone);
+  return `<div class="bubble ${mine?'me':'them'}">${esc(m.text)}<small>${esc(m.senderName)} • ${m.senderRole==='provider'?'Provider':'Customer'}</small></div>`;
+ }).join(''):'<p class="notice" style="text-align:center">Start the conversation 👇</p>';
+ scrollTo(0,document.body.scrollHeight)}
+window.sendChat=async()=>{
+ let text=$('chatInput').value.trim();if(!text||!chatReq)return;
+ if(user&&checkBlocked(user.phone))return;
+ let senderName=chatSide==='provider'?chatReq.acceptedBy:chatReq.name;
+ let senderPhone=chatSide==='provider'?chatReq.acceptedPhone:chatReq.phone;
+ $('chatInput').value='';
+ await addDoc(collection(db,'messages'),{requestId:chatReq.id,senderName,senderPhone,senderRole:chatSide,text,createdAt:Date.now()});
+ markSeen(chatReq.id,chatSide)};
+
+function renderMyReq(){
+ if(!user||!user.phone){$('myReq').innerHTML='';return}
+ let mine=myCustomerReqs();
+ $('myReq').innerHTML=mine.length?'<h3 class="title">📩 My Requests</h3>'+mine.map(r=>{
+  let un=unreadFor(r.id,'customer');
+  return `<div class="card"><span class="tag">${esc(r.type)}</span> ${r.sub?`<span class="tag tag-pink">${esc(r.sub)}</span>`:''} <span class="tag">${r.status==='accepted'?'✅ '+esc(r.acceptedBy)+' accepted':r.status==='done'?'🏁 Completed':'🕐 Waiting'}</span>
+  ${un?`<span class="tag" style="background:#ff3b30;color:#fff">🔴 ${un} new</span>`:''}
+  <h3>${esc(r.area)}</h3><p class="meta">${esc(r.desc)}</p>
+  ${r.status==='accepted'?`<div class="flex"><button class="chatbtn" onclick="openChat('${r.id}','customer','customer')">💬 Chat Here (${msgCount(r.id)})${un?' • 🔴 '+un:''}</button></div>
+  <div class="flex"><a style="flex:1" href="https://wa.me/${clean(r.acceptedPhone)}" target="_blank"><button class="wa">WhatsApp</button></a><a style="flex:1" href="tel:${r.acceptedPhone}"><button class="call">📞 Call</button></a></div>
+  <div class="ratebox"><b>🏁 Service completed?</b><br><span class="meta">Rate service provider. Your stars rank them higher ⭐</span>
+  <div class="flex">
+  <button class="star" onclick="rateAccepted('${r.id}',1)">⭐ 1</button>
+  <button class="star" onclick="rateAccepted('${r.id}',2)">⭐⭐ 2</button>
+  <button class="star" onclick="rateAccepted('${r.id}',3)">⭐⭐⭐ 3</button>
+  <button class="star" onclick="rateAccepted('${r.id}',4)">⭐⭐⭐⭐ 4</button>
+  <button class="star" onclick="rateAccepted('${r.id}',5)">⭐⭐⭐⭐⭐ 5</button>
+  </div></div>
+  <div class="poorbox"><b>😞 Unsatisfied / Poor Service?</b><br><span class="meta">Tell Admin what went wrong.</span>
+  <textarea id="poor-${r.id}" placeholder="Tatizo lilikuwa nini?" style="margin-top:8px"></textarea>
+  <div class="flex"><button class="ignore" onclick="poorService('${r.id}')">😞 Send Poor Service</button>
+  <button class="reportbtn" onclick="openReport('${esc(r.acceptedBy)}','${esc(r.acceptedPhone)}','customer','${r.id}')">🚩 Report provider</button></div></div>`:''}
+  ${r.status==='done'&&r.rating?`<p class="meta">⭐ You rated this service: <b>${r.rating} / 5</b></p>`:''}
+  ${r.poorDesc?`<p class="meta">😞 Poor service sent to Admin: ${esc(r.poorDesc)}</p>`:''}
+  </div>`}).join(''):''}
+window.rateAccepted=async(id,stars)=>{
+ let r=requests.find(x=>x.id===id);if(!r)return;
+ if(!await ask('Rate '+r.acceptedBy+' '+stars+' star'+(stars>1?'s':'')+'?'))return;
+ let p=providers.find(x=>x.phone===r.acceptedPhone);
+ if(p){let ratings=[...(p.ratings||[]),stars];
+  await updateDoc(doc(db,'providers',p.id),{ratings,jobs:(p.jobs||0)+1,avg:(ratings.reduce((a,b)=>a+b,0)/ratings.length).toFixed(1)})}
+ await updateDoc(doc(db,'requests',id),{status:'done',rating:stars});
+ toast('⭐ Thanks! '+r.acceptedBy+' ranked by your rating','gold')};
+window.poorService=async(id)=>{
+ let r=requests.find(x=>x.id===id);if(!r)return;
+ let desc=document.getElementById('poor-'+id).value.trim();
+ if(!desc)return toast('⚠️ Explain the problem first','error');
+ if(!await ask('Send Poor Service report about '+r.acceptedBy+' to Admin?'))return;
+ let p=providers.find(x=>x.phone===r.acceptedPhone);
+ if(p){let ratings=[...(p.ratings||[]),1];
+  await updateDoc(doc(db,'providers',p.id),{ratings,avg:(ratings.reduce((a,b)=>a+b,0)/ratings.length).toFixed(1)})}
+ await updateDoc(doc(db,'requests',id),{status:'done',rating:1,poorDesc:desc});
+ await addDoc(collection(db,'reports'),{
+  reportedName:r.acceptedBy,reportedPhone:r.acceptedPhone,requestId:id,
+  reporterName:user?user.name:r.name,reporterPhone:user?user.phone:r.phone,
+  reporterRole:'customer',reason:'Poor service',desc,status:'pending',createdAt:Date.now()});
+ toast('😞 Poor Service sent to Admin','error')};
+function renderInbox(){let list=inboxReqs();$('inboxCount').textContent='('+list.length+')';
+ $('inboxList').innerHTML=list.length?list.map(r=>{
+  let un=unreadFor(r.id,'provider');
+  return `<div class="card"><div class="row"><b>💬 ${esc(r.name)} • ${esc(r.area)}</b><span class="tag">${esc(r.type)}</span></div>
+  ${r.sub?`<span class="tag tag-pink">${esc(r.sub)}</span>`:''} ${r.status==='pending'?'<span class="tag" style="background:#ff3b30;color:#fff">🔴 New request</span>':''} ${un?`<span class="tag" style="background:#ff3b30;color:#fff">🔴 ${un} new</span>`:''}
+  <p class="meta">${esc(r.desc)}</p><p class="meta">📞 ${esc(r.phone)} • ${esc(r.status)}${r.rating?' • ⭐ '+r.rating+'/5':''} • 🚩 Reported ${reportCount(r.phone)}x</p>
+  ${r.status==='accepted'?`<div class="flex"><button class="chatbtn" onclick="openChat('${r.id}','inbox','provider')">💬 Chat Here (${msgCount(r.id)})${un?' • 🔴 '+un:''}</button></div>`:''}
+  <div class="flex"><a style="flex:1" href="https://wa.me/${clean(r.phone)}" target="_blank"><button class="wa">WhatsApp</button></a><a style="flex:1" href="tel:${r.phone}"><button class="call">📞 Call</button></a></div>
+  <div class="flex"><button class="accept" onclick="acceptReq('${r.id}')">✅ Accept</button><button class="ignore" onclick="ignoreReq('${r.id}')">❌ Ignore</button></div>
+  <div class="flex"><button class="reportbtn" onclick="openReport('${esc(r.name)}','${esc(r.phone)}','inbox','${r.id}')">🚩 Report this customer</button></div></div>`}).join('')
+ :'<div class="panel">💬 0 Messages</div>';updateNotif()}
+window.acceptReq=async id=>{let r=requests.find(x=>x.id===id);if(!r)return;let me=providers.find(p=>p.type===r.type&&(!r.sub||p.sub===r.sub))||providers[0];
+ if(!me)return toast('⚠️ Register as a provider first','error');
+ if(checkBlocked(me.phone))return;
+ await updateDoc(doc(db,'requests',id),{status:'accepted',acceptedBy:me.name,acceptedPhone:me.phone});toast('✅ Accepted, you can now chat')};
+window.ignoreReq=async id=>{if(!await ask('Ignore this request?'))return;await updateDoc(doc(db,'requests',id),{status:'ignored'});toast('🗑️ Request ignored')};
+
+function renderAdmin(){
+ let pending=reports.filter(r=>r.status==='pending');
+ $('stU').textContent=users.length;$('stP').textContent=providers.length;$('stR').textContent=requests.length;$('stRep').textContent=pending.length;
+ $('adminHelp').innerHTML=helpMsgs.length?helpMsgs.map(h=>`
+ <div class="card"><b>❓ ${esc(h.name)}</b> <span class="tag">${esc(h.role||'')}</span> <span class="tag">${esc(h.status)}</span>
+ <p class="meta">📞 ${esc(h.phone)}<br>📝 ${esc(h.desc)}</p>
+ <div class="flex"><a style="flex:1" href="https://wa.me/${clean(h.phone)}" target="_blank"><button class="wa">💬 Reply on WhatsApp</button></a>
+ ${h.status==='pending'?`<button class="accept" onclick="resolveHelp('${h.id}')">✅ Resolve</button>`:''}
+ </div></div>`).join(''):'<div class="panel">✅ No help questions.</div>';
+ $('adminReports').innerHTML=reports.length?reports.map(r=>{
+  let total=reportCount(r.reportedPhone),banned=isBlocked(r.reportedPhone);
+  return `<div class="card ${r.status==='pending'?'reportcard':''}">
+ <b>🚩 ${esc(r.reportedName)}</b> <span class="tag tag-red">${esc(r.reason)}</span> <span class="tag">${esc(r.status)}</span>
+ ${total>=3?`<span class="tag" style="background:#111;color:#fff">⚠️ ${total} REPORTS</span>`:`<span class="tag tag-red">🚩 ${total}/3 reports</span>`}
+ ${banned?'<span class="tag" style="background:#111;color:#fff">🔒 BANNED</span>':''}
+ <p class="meta">📞 Reported: ${esc(r.reportedPhone)}<br>
+ 👤 Reporter: ${esc(r.reporterName)} (${esc(r.reporterRole)}) • ${esc(r.reporterPhone)}<br>
+ 📝 ${esc(r.desc)}</p>
+ <div class="flex">
+ <a style="flex:1" href="https://wa.me/${clean(r.reportedPhone)}" target="_blank"><button class="wa">WhatsApp Reported</button></a>
+ <a style="flex:1" href="https://wa.me/${clean(r.reporterPhone)}" target="_blank"><button class="call">WhatsApp Reporter</button></a>
+ </div>
+ ${r.status==='pending'?`<div class="flex">
+ <button class="accept" onclick="resolveReport('${r.id}')">✅ Resolve</button>
+ ${banned?'':`<button class="banbtn" onclick="banNumber('${esc(r.reportedName)}','${esc(r.reportedPhone)}','${r.id}')">🔒 Ban Kabisa</button>`}
+ </div>`:''}
+ </div>`}).join(''):'<div class="panel">✅ No reports. All good.</div>';
+ $('adminBlocked').innerHTML=blocked.length?blocked.map(b=>`
+ <div class="card"><b>🔒 ${esc(b.name||'Blocked')}</b>
+ <p class="meta">📞 ${esc(b.phone)}<br>${esc(b.reason||'')}</p>
+ <div class="flex"><button class="accept" onclick="unbanNumber('${esc(b.phone)}')">✅ Unban</button></div></div>`).join('')
+ :'<div class="panel">🔓 No blocked numbers.</div>';
+ $('adminCats').innerHTML=CATS.map(c=>`<div class="row" style="padding:6px 0;border-bottom:1px solid #eee"><span>${c[1]} ${c[0]}</span><b>${providers.filter(p=>p.type===c[0]).length} providers • ${requests.filter(r=>r.type===c[0]).length} req</b></div>`).join('');
+ $('adminUsers').innerHTML=users.length?users.map(u=>{
+  let total=reportCount(u.phone);
+  return `<div class="card"><b>${esc(u.name)}</b> ${total?`<span class="tag tag-red">🚩 ${total}/3 reports</span>`:''} ${isBlocked(u.phone)?'<span class="tag" style="background:#111;color:#fff">🔒 BANNED</span>':''}
+ <p class="meta">📍 ${esc(u.area)} • 📞 ${esc(u.phone)}</p>
+ <div class="flex"><a style="flex:1" href="https://wa.me/${clean(u.phone)}" target="_blank"><button class="wa">WhatsApp</button></a>
+ ${isBlocked(u.phone)?`<button class="accept" onclick="unbanNumber('${esc(u.phone)}')">✅ Unban</button>`:`<button class="banbtn" onclick="banNumber('${esc(u.name)}','${esc(u.phone)}','')">🔒 Ban</button>`}
+ <button class="ignore" onclick="adminDel('users','${u.id}')">🗑️ Delete</button></div></div>`}).join(''):'<div class="panel">No users yet.</div>';
+ $('adminProviders').innerHTML=providers.length?rankSort(providers).map((p,i)=>{
+  let total=reportCount(p.phone);
+  return `<div class="card"><b>#${i+1} ${esc(p.name)}</b> <span class="tag">${esc(p.type)}${p.sub?' - '+esc(p.sub):''}</span> ${total?`<span class="tag tag-red">🚩 ${total}/3 reports</span>`:''}
+ <p class="meta">⭐ ${p.avg||'New'} (${(p.ratings||[]).length} ratings) • Jobs ${p.jobs||0} • 📸 ${(p.photos||[]).length||(p.photo?1:0)}<br>📍 ${esc(p.area)} • 📞 ${esc(p.phone)}${priceText(p)?'<br>'+priceText(p):''}${p.desc?'<br>'+esc(p.desc):''}</p>
+ <div class="flex"><a style="flex:1" href="https://wa.me/${clean(p.phone)}" target="_blank"><button class="wa">WhatsApp</button></a>
+ <button class="banbtn" onclick="banNumber('${esc(p.name)}','${esc(p.phone)}','')">🔒 Ban</button>
+ <button class="ignore" onclick="adminDel('providers','${p.id}')">🗑️ Delete</button></div></div>`}).join(''):'<div class="panel">No providers yet.</div>';
+ $('adminRequests').innerHTML=requests.length?requests.map(r=>`<div class="card"><b>${esc(r.name)}</b> <span class="tag">${esc(r.type)}${r.sub?' - '+esc(r.sub):''}</span> <span class="tag">${esc(r.status)}</span>
+ <p class="meta">📍 ${esc(r.area)} • 📞 ${esc(r.phone)}${r.acceptedBy?' • Accepted by: '+esc(r.acceptedBy):''}${r.rating?' • ⭐ '+r.rating+'/5':''}${r.poorDesc?'<br>😞 Poor: '+esc(r.poorDesc):''} • 💬 ${msgCount(r.id)}<br>${esc(r.desc)}</p>
+ <div class="flex"><button class="ignore" onclick="adminDel('requests','${r.id}')">🗑️ Delete</button></div></div>`).join(''):'<div class="panel">No requests yet.</div>'}
+window.adminDel=async(col,id)=>{if(!await ask('Admin, delete this permanently?'))return;await deleteDoc(doc(db,col,id));toast('🗑️ Deleted')};
+
+function card(p,rank,back){
+ let top=rank===0&&parseFloat(p.avg)>0;
+ let isMe=user&&clean(user.phone)===clean(p.phone);
+ let photos=(p.photos&&p.photos.length)?p.photos:(p.photo?[p.photo]:[]);
+ return `<div class="card ${top?'toprated':''}">
+ ${photos.length?`<div class="gallery ${photos.length===1?'single':''}">${photos.map(src=>`<img src="${src}">`).join('')}</div>`
+ :'<div class="img" style="display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:8px">🌿</div>'}
+ <div class="row"><b>${rank!==undefined?'#'+(rank+1)+' ':''}${esc(p.name)}${isMe?' (You)':''}</b><span class="tag">${esc(p.type)}</span></div>
+ ${top?'<span class="tag tag-gold">🏆 TOP RATED</span> ':''}${p.sub?`<span class="tag tag-pink">${esc(p.sub)}</span>`:''}
+ ${photos.length>1?`<span class="tag">📸 ${photos.length} photos, telezesha →</span>`:''}
+ <p class="meta">📍 ${esc(p.area)} • ${p.avg?'⭐ '+p.avg+' ('+(p.ratings||[]).length+' ratings)':'⭐ New, no ratings yet'} • Jobs ${p.jobs||0}</p>
+ ${priceText(p)?`<div class="price">${priceText(p)}</div>`:''}${p.desc?`<p class="meta">${esc(p.desc)}</p>`:''}
+ <div class="flex"><a style="flex:1" href="https://wa.me/${clean(p.phone)}" target="_blank"><button class="wa">WhatsApp</button></a><a style="flex:1" href="tel:${p.phone}"><button class="call">📞 Call</button></a></div>
+ ${window.role==='customer'&&!isMe?`<div class="flex"><button class="reportbtn" onclick="openReport('${esc(p.name)}','${esc(p.phone)}','${back||'categoryView'}','')">🚩 Report this provider</button></div>`:''}
+ </div>`}
+window.updateCounts=()=>{
+ let area=$('filterArea').value;
+ CATS.forEach(c=>{
+  let el=$('c-'+c[0]);if(!el)return;
+  let all=providers.filter(p=>p.type===c[0]&&!isBlocked(p.phone));
+  let near=area?all.filter(p=>p.area===area).length:all.length;
+  el.textContent=area?all.length+' available • '+near+' in '+area:all.length+' available';
+ })};
+window.openCat=(c,sub,stay)=>{currentCat=c;currentSub=sub||'Wote';let area=$('filterArea').value,subs=SUBS[c];
+ $('subChips').innerHTML=subs?['Wote',...subs].map(s=>`<button class="chip ${s===currentSub?'active':''}" onclick="openCat('${c}','${s}')">${s}</button>`).join(''):'';
+ let list=rankSort(providers.filter(p=>p.type===c&&(currentSub==='Wote'||p.sub===currentSub)&&!isBlocked(p.phone)),area);
+ $('catTitle').textContent=c+(currentSub!=='Wote'?' - '+currentSub:'');
+ $('catCount').textContent=list.length+' found online • Top rated first ⭐';
+ $('catResults').innerHTML=list.length?list.map((p,i)=>card(p,i,'categoryView')).join('')
+ :(window.role==='provider'?'<div class="panel">None yet.<br><button class="secondary" onclick="show(\'register\')">Register</button></div>'
+ :`<div class="panel">No ${esc(c)} yet.<button class="primary" onclick="document.getElementById('reqType').value='${esc(c)}';updateSub('req');show('request')">📩 Post Request</button></div>`);
+ if(!stay)show('categoryView')};
+function renderMine(){$('myProviders').innerHTML=providers.length?'<h3 class="title">🏆 Providers by Rating</h3>'+rankSort(providers).map((p,i)=>card(p,i,'provider')).join(''):''}
+function renderSaved(){$('savedList').innerHTML=rankSort(providers).map((p,i)=>card(p,i,'saved')).join('')||'<p class="notice">Nothing saved.</p>'}
+loadProfile();show('choose');
+</script>
+</body></html>
