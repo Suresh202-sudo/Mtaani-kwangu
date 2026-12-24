@@ -871,4 +871,22 @@ setInterval(function(){
   document.getElementById('adSub3').textContent=document.getElementById('adSub2').textContent;
 },500);
  </script>
+ <style>
+#adHero,#adHero2{position:sticky!important;top:0;z-index:60}
+</style>
+<script>
+function adClick(){
+  var idx=(curAd+SLIDES.length-1)%SLIDES.length;
+  var a=SLIDES[idx];
+  if(a.phone){
+    var msg='Habari, nimeona tangazo lako kwenye app ya Mtaani Kwangu: '+a.t+'. Naomba maelezo zaidi.';
+    window.open('https://wa.me/'+a.phone+'?text='+encodeURIComponent(msg),'_blank');
+  }else{
+    openPay();
+  }
+}
+document.getElementById('adHero').onclick=adClick;
+var h2=document.getElementById('adHero2');
+if(h2)h2.onclick=adClick;
+</script>
 </body></html>
