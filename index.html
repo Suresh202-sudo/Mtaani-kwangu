@@ -85,12 +85,11 @@ details p{color:var(--muted);font-size:13px;line-height:1.5}
 <div class="app">
 <header><div class="brand" onclick="brandTap()">🌿 Mtaani Kwangu</div>
 <button class="bell" onclick="bellTap()">🔔<span class="badge" id="bellBadge" style="display:none">0</span></button>
-<h1 id="hello">Karibu Mtaani Kwangu 👋</h1><p>Huduma za mtaani, karibu nawe.</p><p id="debug" style="color:#ffe9a8;font-size:11px;margin-top:5px">Connecting to Firebase...</p></header>
+<h1 id="hello">Karibu Mtaani app 👋</h1><p>Huduma za mtaani, karibu nawe.</p><p id="debug" style="color:#ffe9a8;font-size:11px;margin-top:5px">Connecting</p></header>
 <main>
-
 <section id="blocked" class="hidden"><div class="auth">
 <div class="logo">🔒</div><h2 class="atitle">Account Blocked</h2>
-<p class="asub">This number has been blocked by Admin.<br>Namba hii imefungwa na Admin.</p>
+<p class="asub">This number has been blocked by Admin.<br>Namba hii imefungwa</p>
 <div class="acard"><p class="meta" id="blockedInfo" style="text-align:center"></p>
 <button class="primary" onclick="changeProfile();show('choose')">Use a different number</button></div>
 </div></section>
@@ -107,7 +106,7 @@ details p{color:var(--muted);font-size:13px;line-height:1.5}
 <button class="secondary" onclick="show('choose')" style="align-self:flex-start">← Back</button>
 <div class="logo" id="profileIcon">🔎</div>
 <h2 class="atitle" id="profileTitle">Your details</h2>
-<p class="asub">Jaza mara moja tu. Hakuna password.</p>
+<p class="asub">Jaza taarifa zako.</p>
 <div class="acard">
 <label>Your name</label><input id="pfName" placeholder="👤 Jina lako">
 <label>WhatsApp number</label><input id="pfPhone" placeholder="📱 0755..." type="tel">
@@ -168,8 +167,8 @@ details p{color:var(--muted);font-size:13px;line-height:1.5}
 <details><summary>📩 How do I post a request?</summary><p>Bonyeza <b>Post Request</b>, jaza huduma, eneo na maelezo, halafu <b>Send Online</b>.</p></details>
 <details><summary>🧰 How do I get customers?</summary><p>Chagua <b>I provide a service</b>, tengeneza profile. Request zitakuja kwenye <b>Messages</b>.</p></details>
 <details><summary>⭐ How does ranking work?</summary><p>Customer anatoa stars 1 mpaka 5. Mwenye stars nyingi anakuwa juu, 🏆 TOP RATED.</p></details>
-<details><summary>😞 I got poor service, what do I do?</summary><p>Kwenye request yako bonyeza <b>Unsatisfied / Poor Service</b>, eleza tatizo, tuma kwa Admin.</p></details>
-<details><summary>🚩 Someone is a scammer / muhuni</summary><p>Bonyeza <b>Report</b> kwenye profile yake au kwenye chat. Mtu akiwa reported mara 3, anaweza kufungiwa kabisa.</p></details>
+<details><summary>😞 I got poor service</summary><p>Kwenye request yako bonyeza <b>Unsatisfied / Poor Service</b>, eleza tatizo, tuma kwa Admin.</p></details>
+<details><summary>🚩 Someone is a scammer</summary><p>Bonyeza <b>Report</b> kwenye profile yake au kwenye chat. Mtu akiwa reported mara 3, anaweza kufungiwa kabisa.</p></details>
 <details><summary>🔔 Why am I not getting notifications?</summary><p>Notification zinafanya kazi app ikiwa wazi. Angalia 🔔 juu, hakikisha una internet.</p></details>
 <div class="panel">
 <b>💬 Ask Admin</b>
@@ -281,7 +280,7 @@ const SUBS={
 };
 const PRICE_LABELS={
  'Dalali wa Nyumba':'🏠 Kodi kwa mwezi (Tsh)',
- 'Vitu Used':'💰 Bei ya kuuza (Tsh)',
+ 'Vitu Used':'💰  (Tsh)',
  'Usafirishaji':'🚚 Bei ya safari kuanzia (Tsh)'
 };
 const PHOTO_REQUIRED=['Dalali wa Nyumba','Vitu Used'];
@@ -753,7 +752,7 @@ window.addEventListener('appinstalled', function() {
  <div id="payCard">
   <div id="step1">
     <h2>📢 Weka Tangazo Lako</h2>
-    <p>Jaza hapa, tangazo lako lionekane kwa watu wote wa mtaani.</p>
+    <p>Watumiaji wa app wataliona tangazo lako</p>
     <label>Unatangaza nini?</label>
     <input id="adTitle" placeholder="Mfano: Simu Samsung A14 inauzwa">
     <label>Bei / Maelezo</label>
