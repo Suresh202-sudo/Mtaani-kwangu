@@ -116,7 +116,12 @@ details p{color:var(--muted);font-size:13px;line-height:1.5}
 </div></div></section>
 
 <section id="customer" class="hidden"><div class="row"><h2 class="title">What do you need today?</h2><button class="secondary" onclick="show('choose')">Switch</button></div>
-<div class="hero"><b>✨ Services near you</b><br><span class="meta">Top rated providers appear first ⭐</span></div>
+<div class="hero" id="adHero" onclick="openPay()" style="cursor:pointer;position:relative;overflow:hidden;padding:26px 18px">
+<span style="position:absolute;top:8px;right:12px;font-size:10px;opacity:.75">TANGAZO</span>
+<b id="adTitle2" style="font-size:22px">📢 Tangaza bidhaa zako hapa</b><br>
+<span class="meta" id="adSub2" style="font-size:15px">Bonyeza hapa, weka tangazo lako sasa</span>
+<div id="adDots2" style="margin-top:12px"></div>
+</div>
 <label>📍 Your area / Eneo lako</label><select id="filterArea" onchange="updateCounts()"></select>
 <div class="grid" id="cats" style="margin-top:11px"></div>
 <button class="primary" onclick="show('request')">📩 Post Request</button><div id="myReq"></div></section>
@@ -771,4 +776,85 @@ window.addEventListener('appinstalled', function() {
   </div>
  </div>
 </div>
+ <style>
+#adDots2 i{display:inline-block;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45);margin:0 3px}
+#adDots2 i.on{background:#fff}
+#payBox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:200;align-items:center;justify-content:center;padding:16px}
+#payCard{background:#fff;border-radius:20px;padding:22px;max-width:380px;width:100%;max-height:92vh;overflow:auto;box-sizing:border-box}
+#payCard h2{margin:0 0 6px}
+#payCard p{color:#57534e;line-height:1.6}
+#payCard label{display:block;font-weight:750;font-size:13px;margin:12px 0 5px}
+#payCard input,#payCard textarea{width:100%;padding:12px;border:1px solid #d6d3d1;border-radius:11px;font:inherit;box-sizing:border-box}
+#adPreview{display:none;width:100%;height:170px;object-fit:cover;border-radius:12px;margin-top:10px}
+.payBtn{display:block;width:100%;padding:15px;border:0;border-radius:12px;font-size:16px;font-weight:850;margin-top:12px;cursor:pointer;text-decoration:none;text-align:center;box-sizing:border-box}
+#payNum{display:none;background:#fffbeb;border:2px dashed #f59e0b;border-radius:14px;padding:14px;margin-top:14px;text-align:center}
+#payNum b{font-size:27px;letter-spacing:1px}
+</style>
+<div id="payBox" onclick="if(event.target===this)closePay()">
+ <div id="payCard">
+  <div id="step1">
+    <h2>📢 Weka Tangazo Lako</h2>
+    <p>Jaza hapa, tangazo lako lionekane kwa watu wote wa mtaani.</p>
+    <label>Unatangaza nini?</label>
+    <input id="adTitle" placeholder="Mfano: Simu Samsung A14 inauzwa">
+    <label>Bei / Maelezo</label>
+    <textarea id="adDesc" placeholder="Mfano: TSh 200,000, bado mpya, nipo Tabata"></textarea>
+    <label>Namba yako ya WhatsApp</label>
+    <input id="adPhone" placeholder="07XX XXX XXX">
+    <label>Chagua picha ya bidhaa</label>
+    <input id="adPhoto" type="file" accept="image/*" onchange="previewAd(this)">
+    <img id="adPreview">
+    <button class="payBtn" style="background:#ea580c;color:#fff" onclick="goPay()">🚀 Post Tangazo</button>
+    <button class="payBtn" style="background:#f5f5f4;color:#444" onclick="closePay()">Funga</button>
+  </div>
+  <div id="step2" style="display:none;text-align:center">
+    <h2>🎉 Tangazo Lako Liko Tayari!</h2>
+    <p>Hatua ya mwisho: lipia <b>TSh 2,000</b> tu, tangazo lako litaonekana hapa kwa <b>siku 4</b>.</p>
+    <button class="payBtn" style="background:#ea580c;color:#fff" onclick="document.getElementById('payNum').style.display='block'">💰 Lipa Sasa</button>
+    <div id="payNum">Tuma malipo kwenda:<br><b>0688 275 555</b><br><small>Ukishalipa, bonyeza WhatsApp hapa chini, mtumie admin tangazo lako, picha na screenshot ya malipo.</small></div>
+    <a id="waSend" class="payBtn" style="background:#25D366;color:#fff" target="_blank" href="#">💬 Tuma kwa Admin WhatsApp</a>
+    <button class="payBtn" style="background:#f5f5f4;color:#444" onclick="closePay()">Funga</button>
+  </div>
+ </div>
+</div>
+<script>
+var SLIDES=[
+ {t:'📢 Tangaza bidhaa zako hapa',s:'Bonyeza hapa, weka tangazo lako sasa',bg:'#7c2d12'},
+ {t:'🛍️ Una duka au biashara?',s:'Wateja wa mtaani kwako wakuone hapa',bg:'#14532d'},
+ {t:'⭐ Tangazo lako lionekane kwa wote',s:'Bonyeza hapa kuanza kutangaza',bg:'#1e3a8a'}
+];
+var curAd=0;
+document.getElementById('adDots2').innerHTML=SLIDES.map(function(){return '<i></i>'}).join('');
+function goAd(){
+ var a=SLIDES[curAd];
+ var hero=document.getElementById('adHero');
+ hero.style.background=a.bg;hero.style.color='#fff';
+ document.getElementById('adTitle2').textContent=a.t;
+ document.getElementById('adSub2').textContent=a.s;
+ document.getElementById('adSub2').style.color='#ffedd5';
+ var d=document.querySelectorAll('#adDots2 i');
+ for(var i=0;i<d.length;i++)d[i].className=i===curAd?'on':'';
+ curAd=(curAd+1)%SLIDES.length;
+}
+goAd();setInterval(goAd,4000);
+function openPay(){document.getElementById('payBox').style.display='flex';}
+function closePay(){document.getElementById('payBox').style.display='none';}
+function previewAd(input){
+ if(input.files&&input.files[0]){
+  var r=new FileReader();
+  r.onload=function(e){var img=document.getElementById('adPreview');img.src=e.target.result;img.style.display='block';};
+  r.readAsDataURL(input.files[0]);
+ }
+}
+function goPay(){
+ var t=document.getElementById('adTitle').value.trim();
+ var d=document.getElementById('adDesc').value.trim();
+ var p=document.getElementById('adPhone').value.trim();
+ if(!t||!p){alert('Jaza unatangaza nini na namba yako kwanza');return;}
+ var msg='Habari Admin, nimelipa TSh 2,000 ya tangazo la siku 4.\n\nTangazo langu: '+t+'\nMaelezo: '+d+'\nNamba yangu: '+p+'\n\nNakutumia picha na screenshot ya malipo hapa.';
+ document.getElementById('waSend').href='https://wa.me/255688275555?text='+encodeURIComponent(msg);
+ document.getElementById('step1').style.display='none';
+ document.getElementById('step2').style.display='block';
+}
+</script>
 </body></html>
