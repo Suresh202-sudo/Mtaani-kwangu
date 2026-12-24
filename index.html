@@ -723,31 +723,27 @@ window.addEventListener('appinstalled', function() {
 });
 </script>
 <style>
-#adWrap{position:fixed;top:0;left:0;right:0;z-index:90;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+#adWrap{position:fixed;bottom:92px;left:12px;right:12px;z-index:90;max-width:406px;margin:auto;overflow:hidden;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
 #adTrack{display:flex;transition:transform .6s ease}
-.adSlide{min-width:100%;color:#fff;padding:20px 18px 26px;position:relative}
+.adSlide{box-sizing:border-box;min-width:100%;color:#fff;padding:20px 18px 26px;position:relative}
 .adSlide b{font-size:23px;display:block}
 .adSlide span{font-size:15px;color:#ffedd5;display:block;margin-top:5px}
 .adTag{position:absolute;top:9px;right:14px;font-size:10px;opacity:.75}
 #adDots{position:absolute;bottom:8px;left:0;right:0;text-align:center}
 #adDots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45);margin:0 3px}
 #adDots i.on{background:#fff}
-#adSpacer{height:104px}
 #payBox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:200;align-items:center;justify-content:center;padding:16px}
 #payCard{background:#fff;border-radius:20px;padding:22px;max-width:380px;width:100%;max-height:92vh;overflow:auto}
 #payCard h2{margin:0 0 6px}
 #payCard p{color:#57534e;line-height:1.6}
 #payCard label{display:block;font-weight:750;font-size:13px;margin:12px 0 5px}
-#payCard input,#payCard textarea{width:100%;padding:12px;border:1px solid #d6d3d1;border-radius:11px;font:inherit}
+#payCard input,#payCard textarea{width:100%;padding:12px;border:1px solid #d6d3d1;border-radius:11px;font:inherit;box-sizing:border-box}
 #adPreview{display:none;width:100%;height:170px;object-fit:cover;border-radius:12px;margin-top:10px}
-.payBtn{display:block;width:100%;padding:15px;border:0;border-radius:12px;font-size:16px;font-weight:850;margin-top:12px;cursor:pointer;text-decoration:none;text-align:center}
+.payBtn{display:block;width:100%;padding:15px;border:0;border-radius:12px;font-size:16px;font-weight:850;margin-top:12px;cursor:pointer;text-decoration:none;text-align:center;box-sizing:border-box}
 #payNum{display:none;background:#fffbeb;border:2px dashed #f59e0b;border-radius:14px;padding:14px;margin-top:14px;text-align:center}
 #payNum b{font-size:27px;letter-spacing:1px}
 </style>
-
-<div id="adSpacer"></div>
 <div id="adWrap" onclick="openPay()"><div id="adTrack"></div><div id="adDots"></div></div>
-
 <div id="payBox" onclick="if(event.target===this)closePay()">
  <div id="payCard">
   <div id="step1">
@@ -767,7 +763,7 @@ window.addEventListener('appinstalled', function() {
   </div>
   <div id="step2" style="display:none;text-align:center">
     <h2>🎉 Tangazo Lako Liko Tayari!</h2>
-    <p>Hatua ya mwisho: lipia <b>TSh 2,000</b> tu, tangazo lako litaonekana hapa juu kwa <b>siku 4</b>.</p>
+    <p>Hatua ya mwisho: lipia <b>TSh 2,000</b> tu, tangazo lako litaonekana hapa kwa <b>siku 4</b>.</p>
     <button class="payBtn" style="background:#ea580c;color:#fff" onclick="document.getElementById('payNum').style.display='block'">💰 Lipa Sasa</button>
     <div id="payNum">Tuma malipo kwenda:<br><b>0688 275 555</b><br><small>Ukishalipa, bonyeza WhatsApp hapa chini, mtumie admin tangazo lako, picha na screenshot ya malipo.</small></div>
     <a id="waSend" class="payBtn" style="background:#25D366;color:#fff" target="_blank" href="#">💬 Tuma kwa Admin WhatsApp</a>
@@ -775,7 +771,6 @@ window.addEventListener('appinstalled', function() {
   </div>
  </div>
 </div>
-
 <script>
 var SLIDES=[
  {t:'📢 Tangaza bidhaa zako hapa',s:'Bonyeza hapa, weka tangazo lako sasa',bg:'#7c2d12'},
