@@ -722,4 +722,26 @@ window.addEventListener('appinstalled', function() {
   document.getElementById('installBtn').style.display = 'none';
 });
 </script>
+ <div id="adSlot" style="max-width:430px;margin:0 auto;padding:10px 12px 0"></div>
+<script>
+var AD_WHATSAPP = '2557XXXXXXXX'; // <-- WEKA NAMBA YAKO HAPA
+var ADS = [
+  {title:'📢 Nafasi hii ni yako!', text:'Tangaza biashara yako hapa, watu wa mtaani wakuone. TSh 20,000 kwa wiki.', btn:'Nunua Nafasi Hii', phone:AD_WHATSAPP, bg:'#7c2d12'}
+  // Ukipata mteja, ongeza hapa: {title:'Duka la ...', text:'...', btn:'Mpigie', phone:'2557...', bg:'#14532d'}
+];
+var adIndex = 0;
+function showAd() {
+  var a = ADS[adIndex % ADS.length];
+  document.getElementById('adSlot').innerHTML =
+    '<div style="background:' + a.bg + ';color:#fff;border-radius:16px;padding:16px;position:relative">' +
+    '<span style="position:absolute;top:8px;right:12px;font-size:10px;opacity:.7">TANGAZO</span>' +
+    '<div style="font-size:19px;font-weight:900">' + a.title + '</div>' +
+    '<div style="font-size:14px;margin:6px 0 12px;color:#ffedd5">' + a.text + '</div>' +
+    '<a target="_blank" href="https://wa.me/' + a.phone + '?text=' + encodeURIComponent('Habari, nataka kununua nafasi ya tangazo kwenye app ya Mtaani Kwangu') + '" style="display:inline-block;background:#25D366;color:#fff;text-decoration:none;padding:11px 18px;border-radius:11px;font-weight:850">' + a.btn + ' 💬</a>' +
+    '</div>';
+  adIndex++;
+}
+showAd();
+if (ADS.length > 1) setInterval(showAd, 6000);
+</script>
 </body></html>
