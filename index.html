@@ -699,4 +699,27 @@ function renderMine(){$('myProviders').innerHTML=providers.length?'<h3 class="ti
 function renderSaved(){$('savedList').innerHTML=rankSort(providers).map((p,i)=>card(p,i,'saved')).join('')||'<p class="notice">Nothing saved.</p>'}
 loadProfile();show('choose');
 </script>
+ <button id="installBtn" style="display:none;position:fixed;bottom:86px;left:50%;transform:translateX(-50%);z-index:99;background:#e99b48;color:#111;border:0;border-radius:30px;padding:14px 24px;font-size:16px;font-weight:850;box-shadow:0 4px 14px rgba(0,0,0,.3)">⬇ Install App</button>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+var deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', function(e) {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBtn').style.display = 'block';
+});
+document.getElementById('installBtn').onclick = function() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(function() {
+    deferredPrompt = null;
+    document.getElementById('installBtn').style.display = 'none';
+  });
+};
+window.addEventListener('appinstalled', function() {
+  document.getElementById('installBtn').style.display = 'none';
+});
+</script>
 </body></html>
