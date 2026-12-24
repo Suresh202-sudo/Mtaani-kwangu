@@ -130,6 +130,11 @@ details p{color:var(--muted);font-size:13px;line-height:1.5}
 
 <section id="provider" class="hidden"><div class="row"><h2 class="title">Provider</h2><button class="secondary" onclick="show('choose')">Switch</button></div>
 <div class="smsbar" onclick="show('inbox')"><div><b>💬 Messages</b><br><span class="meta" id="smsSub">No new messages</span></div><div class="smsicon">💬<span class="badge" id="smsBadge" style="top:-7px;right:-9px">0</span></div></div>
+ <div class="hero" id="adHero2" onclick="openPay()" style="cursor:pointer;position:relative;overflow:hidden;padding:26px 18px;margin-bottom:12px;background:#7c2d12;color:#fff">
+<span style="position:absolute;top:8px;right:12px;font-size:10px;opacity:.75">TANGAZO</span>
+<b id="adTitle3" style="font-size:22px">📢 Tangaza bidhaa zako hapa</b><br>
+<span id="adSub3" style="font-size:15px;color:#ffedd5">Bonyeza hapa, weka tangazo lako sasa</span>
+ </div>
 <div class="panel"><b>Your profile</b><p class="notice">Register to receive requests online. Good ratings rank you higher ⭐</p><button class="primary" onclick="show('register')">Create provider profile</button></div>
 <div id="myProviders"></div></section>
 
@@ -856,4 +861,14 @@ function goPay(){
  document.getElementById('step2').style.display='block';
 }
 </script>
+ <script>
+setInterval(function(){
+  var h1=document.getElementById('adHero');
+  var h2=document.getElementById('adHero2');
+  if(!h1||!h2)return;
+  h2.style.background=h1.style.background;
+  document.getElementById('adTitle3').textContent=document.getElementById('adTitle2').textContent;
+  document.getElementById('adSub3').textContent=document.getElementById('adSub2').textContent;
+},500);
+ </script>
 </body></html>
