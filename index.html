@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#123b35">
 <link rel="manifest" href="manifest.json">
-<title>Mtaani Kwangu</title>
+<title>Mtaani services</title>
 <style>
 :root{--g:#123b35;--mint:#e9f3ef;--ink:#172522;--muted:#65736e;--line:#dce5e0;--wa:#25D366;--gold:#e99b48;--red:#ff3b30}
 *{box-sizing:border-box}body{margin:0;background:#0b2420;color:var(--ink);font:15px system-ui,sans-serif}
@@ -83,7 +83,7 @@ details p{color:var(--muted);font-size:13px;line-height:1.5}
 <div id="toast"></div>
 <div id="confirmWrap" class="hidden"><div id="confirmBox"><div style="font-size:38px">🌿</div><p id="confirmText"></p><div class="flex"><button class="ignore" id="confirmNo">No</button><button class="accept" id="confirmYes">Yes</button></div></div></div>
 <div class="app">
-<header><div class="brand" onclick="brandTap()">🌿 Mtaani Kwangu</div>
+<header><div class="brand" onclick="brandTap()">🌿 Mtaani</div>
 <button class="bell" onclick="bellTap()">🔔<span class="badge" id="bellBadge" style="display:none">0</span></button>
 <h1 id="hello">Karibu Mtaani app 👋</h1><p>Huduma za mtaani, karibu nawe.</p><p id="debug" style="color:#ffe9a8;font-size:11px;margin-top:5px">Connecting</p></header>
 <main>
@@ -95,10 +95,10 @@ details p{color:var(--muted);font-size:13px;line-height:1.5}
 </div></section>
 
 <section id="choose"><div class="auth">
-<div class="logo">🌿</div><h2 class="atitle">Mtaani Kwangu</h2>
+<div class="logo">🏘</div><h2 class="atitle">Mtaani Kwangu</h2>
 <p class="asub" id="welcome">Fundi, dalali, saluni na wafanyakazi karibu nawe.</p>
-<button class="role" onclick="chooseRole('customer')">🔎<br><b>I need a service</b><br><small class="meta">Ninahitaji huduma</small><span class="badge" id="roleCustBadge" style="display:none">0</span></button>
-<button class="role" onclick="chooseRole('provider')">🧰<br><b>I provide a service</b><br><small class="meta">Natoa huduma</small><span class="badge" id="roleProvBadge" style="display:none">0</span></button>
+<button class="role" onclick="chooseRole('customer')">🔎<br><b>I need a service</b><br><small class="meta">Look fo a product</small><span class="badge" id="roleCustBadge" style="display:none">0</span></button>
+<button class="role" onclick="chooseRole('provider')">🧰<br><b>I provide a service</b><br><small class="meta">post a product</small><span class="badge" id="roleProvBadge" style="display:none">0</span></button>
 <p class="notice" id="profileLine" style="text-align:center"></p>
 </div></section>
 
