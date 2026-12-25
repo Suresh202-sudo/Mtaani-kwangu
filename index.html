@@ -932,4 +932,38 @@ setInterval(function(){
   curAd=0;
 })();
  </script>
+ <div id="admBtn" onclick="document.getElementById('admBox').style.display='block'" style="position:fixed;bottom:80px;right:12px;z-index:99;background:#111;color:#fff;padding:8px 12px;border-radius:20px;font-size:13px">Admin</div>
+<div id="admBox" style="display:none;position:fixed;inset:0;z-index:100;background:#fff;padding:20px;overflow:auto">
+<h3>Weka tangazo la mteja</h3>
+<input id="aJina" placeholder="Bidhaa, mf: Karafuu" style="width:100%;padding:12px;margin:6px 0">
+<input id="aBei" placeholder="Bei, mf: 22,000" style="width:100%;padding:12px;margin:6px 0">
+<input id="aNamba" placeholder="Namba, mf: 0764647477" style="width:100%;padding:12px;margin:6px 0">
+<input id="aPicha" placeholder="Majina ya picha, tenganisha kwa koma" style="width:100%;padding:12px;margin:6px 0">
+<button onclick="tengeneza()" style="width:100%;padding:14px;background:#0f766e;color:#fff;border:0;border-radius:10px">Tengeneza code</button>
+<textarea id="aCode" rows="10" style="width:100%;margin-top:10px"></textarea>
+<button onclick="navigator.clipboard.writeText(document.getElementById('aCode').value);alert('Imekopiwa')" style="width:100%;padding:14px;margin-top:6px;border-radius:10px">Kopi code</button>
+<button onclick="document.getElementById('admBox').style.display='none'" style="width:100%;padding:14px;margin-top:6px;border-radius:10px">Funga</button>
+</div>
+<script>
+function tengeneza(){
+  var j=document.getElementById('aJina').value;
+  var b=document.getElementById('aBei').value;
+  var n=document.getElementById('aNamba').value.replace(/\D/g,'');
+  if(n.startsWith('0'))n='255'+n.slice(1);
+  var p=document.getElementById('aPicha').value.split(',').map(function(x){return "'"+x.trim()+"'";}).join(',');
+  document.getElementById('aCode').value=
+"<script>\nSLIDES.unshift({t:'"+j+" - TSh "+b+"',s:'Bonyeza hapa kuchat na muuzaji',bg:'#0f766e',phone:'"+n+"',imgs:["+p+"]});\n<\/script>";
+}
+</script>
+ <script>
+document.getElementById('admBtn').style.display='none';
+if(location.hash==='#admin'){
+  var pin=prompt('Weka PIN ya admin');
+  if(pin==='2026'){
+    document.getElementById('admBox').style.display='block';
+  }else{
+    alert('PIN si sahihi');
+  }
+}
+ </script>
 </body></html>
