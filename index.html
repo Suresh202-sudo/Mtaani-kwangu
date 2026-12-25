@@ -354,8 +354,8 @@ function fillAreas(id,all){
   `<optgroup label="${region}">${areas.map(a=>`<option>${a}</option>`).join('')}</optgroup>`).join('');
 }
 fillAreas('pfArea');fillAreas('reqArea');fillAreas('proArea');fillAreas('filterArea',true);
-$('reqType').innerHTML=CATS.map(c=>`<option>${c[0]}</option>`).join('');$('proType').innerHTML=CATS.map(c=>`<option>${c[0]}</option>`).join('');
-$('cats').innerHTML=CATS.map(c=>`<button class="tile" style="background:${c[3]}" onclick="openCat('${c[0]}')"><span class="icon">${c[1]}</span><b>${c[0]}</b><small>${c[2]}</small><br><span class="count" id="c-${c[0]}">0 available</span></button>`).join('');
+document.getElementById('reqType').innerHTML=CATS.filter(c=>c[0]!=='Unauza Nini?').map(c=>`<option>${c[0]}</option>`).join('')+'<option>Huduma Nyingine</option>';
+document.getElementById('cats').innerHTML=CATS.filter(c=>c[0]!=='Unauza Nini?').map((c,i)=>`<div class="cat" onclick="openCat(${i})"><div class="ic" style="background:${c[3]}">${c[1]}</div><b>${c[0]}</b><small>${c[2]}</small></div>`).join('');
 window.updateSub=function(p){
  let t=$(p+'Type').value,s=SUBS[t];
  $(p+'SubBox').classList.toggle('hidden',!s);
