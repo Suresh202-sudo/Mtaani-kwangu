@@ -681,7 +681,7 @@ function card(p,rank,back){
  let photos=(p.photos&&p.photos.length)?p.photos:(p.photo?[p.photo]:[]);
  window._galleries=window._galleries||{};window._galleries[p.id]=photos;
  return `<div class="card ${top?'toprated':''}">
- ${photos.length?`<div class="gallery ${photos.length===1?'single':''}">${photos.map(src=>`<img src="${src}">`).join('')}</div>`
+${photos.length?`<div class="gallery n${photos.length}">${photos.map((src,i)=>`<img src="${src}" onclick="openPhotos('${p.id}',${i})">`).join('')}</div>`
  :'<div class="img" style="display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:8px">🌿</div>'}
  <div class="row"><b>${rank!==undefined?'#'+(rank+1)+' ':''}${esc(p.name)}${isMe?' (You)':''}</b><span class="tag">${esc(p.type)}</span></div>
  ${top?'<span class="tag tag-gold">🏆 TOP RATED</span> ':''}${p.sub?`<span class="tag tag-pink">${esc(p.sub)}</span>`:''}
