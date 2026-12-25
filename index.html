@@ -840,11 +840,16 @@ function goAd(){
  document.getElementById('adTitle2').textContent=a.t;
  document.getElementById('adSub2').textContent=a.s;
  document.getElementById('adSub2').style.color='#ffedd5';
+ var vid=document.getElementById('adVideo');
+ if(!vid){vid=document.createElement('video');vid.id='adVideo';vid.muted=true;vid.loop=true;vid.playsInline=true;vid.setAttribute('playsinline','');vid.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0';hero.insertBefore(vid,hero.firstChild);}
+ ['adTitle2','adSub2','adDots2'].forEach(function(id){var e=document.getElementById(id);e.style.position='relative';e.style.zIndex='2';});
+ if(a.v){if(vid.getAttribute('src')!==a.v)vid.src=a.v;vid.style.display='block';vid.play().catch(function(){});}else{vid.pause();vid.removeAttribute('src');vid.style.display='none';}
  var d=document.querySelectorAll('#adDots2 i');
  for(var i=0;i<d.length;i++)d[i].className=i===curAd?'on':'';
  curAd=(curAd+1)%SLIDES.length;
+ clearTimeout(window._adT);window._adT=setTimeout(goAd,a.v?10000:4000);
 }
-goAd();setInterval(goAd,4000);
+goAd();
 function openPay(){document.getElementById('payBox').style.display='flex';}
 function closePay(){document.getElementById('payBox').style.display='none';}
 function previewAd(input){
