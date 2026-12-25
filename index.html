@@ -890,4 +890,33 @@ var h2=document.getElementById('adHero2');
 if(h2)h2.onclick=adClick;
 </script>
  <script data-goatcounter="https://mtaanikwangu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+ <script>
+SLIDES.unshift({
+  t:'🌿 Karafuu - TSh 22,000',
+  s:'Bonyeza hapa kuchat na muuzaji',
+  bg:'#0f766e',
+  phone:'255764647477',
+  imgs:[
+    'FB_IMG_17595711939774651_034038.jpg',
+    'IMG-20251023-WA0090_034032.jpg',
+    'IMG-20251024-WA0023_034027.jpg'
+  ]
+});
+var imgIdx=0;
+setInterval(function(){imgIdx++;},3000);
+setInterval(function(){
+  var idx=(curAd+SLIDES.length-1)%SLIDES.length;
+  var a=SLIDES[idx];
+  var hero=document.getElementById('adHero');
+  if(!hero)return;
+  if(a.imgs){
+    var pic=a.imgs[imgIdx%a.imgs.length];
+    hero.style.backgroundImage='linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url('+pic+')';
+    hero.style.backgroundSize='cover';
+    hero.style.backgroundPosition='center';
+  }else{
+    hero.style.backgroundImage='none';
+  }
+},400);
+ </script>
 </body></html>
