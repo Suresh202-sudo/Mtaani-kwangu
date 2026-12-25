@@ -919,4 +919,17 @@ setInterval(function(){
   }
 },400);
  </script>
+ <script>
+(function(){
+  var mteja=SLIDES.find(function(a){return a.imgs;});
+  var nyumba=SLIDES.find(function(a){return !a.phone;});
+  if(!mteja||!nyumba)return;
+  SLIDES.length=0;
+  mteja.imgs.forEach(function(p){
+    SLIDES.push({t:mteja.t,s:mteja.s,bg:mteja.bg,phone:mteja.phone,imgs:[p]});
+  });
+  SLIDES.push(nyumba);
+  curAd=0;
+})();
+ </script>
 </body></html>
