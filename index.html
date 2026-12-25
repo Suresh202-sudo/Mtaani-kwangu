@@ -936,4 +936,32 @@ setInterval(function(){
   curAd=0;
 })();
  </script>
+ <style>
+#photoBox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:999;flex-direction:column}
+#photoTrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;flex:1;scrollbar-width:none}
+#photoTrack::-webkit-scrollbar{display:none}
+#photoTrack img{min-width:100%;height:100%;object-fit:contain;scroll-snap-align:center}
+#photoTop{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:14px 16px;font-weight:800}
+#photoTop button{background:rgba(255,255,255,.18);color:#fff;border:0;width:42px;height:42px;border-radius:50%;font-size:19px}
+</style>
+<div id="photoBox">
+ <div id="photoTop"><span id="photoCount"></span><button onclick="closePhotos()">✕</button></div>
+ <div id="photoTrack"></div>
+</div>
+<script>
+function openPhotos(id,index){
+ var photos=(window._galleries||{})[id]||[];
+ if(!photos.length)return;
+ var track=document.getElementById('photoTrack');
+ track.innerHTML=photos.map(function(src){return '<img src="'+src+'">'}).join('');
+ document.getElementById('photoBox').style.display='flex';
+ document.getElementById('photoCount').textContent=(index+1)+' / '+photos.length;
+ requestAnimationFrame(function(){track.scrollLeft=index*track.clientWidth;});
+ track.onscroll=function(){
+  var i=Math.round(track.scrollLeft/track.clientWidth);
+  document.getElementById('photoCount').textContent=(i+1)+' / '+photos.length;
+ };
+}
+function closePhotos(){document.getElementById('photoBox').style.display='none';}
+</script>
 </body></html>
