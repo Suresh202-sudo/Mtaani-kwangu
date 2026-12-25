@@ -679,6 +679,7 @@ function card(p,rank,back){
  let top=rank===0&&parseFloat(p.avg)>0;
  let isMe=user&&clean(user.phone)===clean(p.phone);
  let photos=(p.photos&&p.photos.length)?p.photos:(p.photo?[p.photo]:[]);
+ window._galleries=window._galleries||{};window._galleries[p.id]=photos;
  return `<div class="card ${top?'toprated':''}">
  ${photos.length?`<div class="gallery ${photos.length===1?'single':''}">${photos.map(src=>`<img src="${src}">`).join('')}</div>`
  :'<div class="img" style="display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:8px">🌿</div>'}
